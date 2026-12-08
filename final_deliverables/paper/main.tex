@@ -174,7 +174,7 @@ The verifier uses the same quality gate as the Track~B training reward: candidat
 \begin{table*}[t]
 \centering\small
 \input{../tables/tab_master_n1.tex}
-\caption{\textbf{Single-pass policies under 16-draw CRN.} F1$-$null is phase-locking; $\Delta_{+250\,\mathrm{ms}}$ is F1 with matched music minus F1 with the music delayed 250\,ms; Accent is accent coupling; $\Delta$NLL is the change in negative log-likelihood of held-out human dances (nats per step, lower is more human-like). Bold FineDance deltas have a 95\% CI excluding zero. Rows above the last rule average two training seeds.}
+\caption{\textbf{Single-pass policies under 16-draw CRN.} F1$-$null is phase-locking; $\Delta_{+250\,\mathrm{ms}}$ is F1 with matched music minus F1 with the music delayed 250\,ms; Accent is accent coupling; $\Delta$NLL is the change in negative log-likelihood of held-out human dances (nats per step, lower is more human-like). Bold FineDance deltas have a song-level bootstrap 95\% CI excluding zero (not computed for the ExIt rows, whose $p$ is a sign-flip test). Rows above the last rule average two training seeds. $^{\dagger}$Did not replicate at seed 43 ($-0.003$ from the phase null).}
 \label{tab:master}
 \end{table*}
 

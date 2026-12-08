@@ -240,6 +240,11 @@ def headline():
     h['awr_expanded.fd3.f1'] = three_draw('awr_expanded', 'finedance_test')['f1']
     h['frozen.fd.panel_shift'] = h['frozen.fd3.f1'] - h['frozen.fd.f1']     # same policy, 3-draw panel vs 16-draw CRN
     h['dpo_gated.fd3.f1'] = three_draw('dpo_gated', 'finedance_test')['f1']
+    # Actor-critic + causal GAE was evaluated only on the locked 3-draw panels (never re-run under 16-draw CRN).
+    for key, panel in (('aist3', 'reserved_test'), ('fd3', 'finedance_test')):
+        arms = blob('track_b')['arms'][panel]
+        h[f'ac_causal_gae.{key}.f1'] = arms['ac_causal_gae']['f1_100ms']
+        h[f'ac_causal_gae.{key}.delta'] = arms['ac_causal_gae']['f1_100ms'] - arms['frozen']['f1_100ms']
     rl = [p for p in POLICIES_N1 if p != 'bc_only']
     h['rl.aist.speed_pct_min'] = min(h[f'{p}.aist.speed_pct'] for p in rl)
     h['rl.aist.speed_pct_max'] = max(h[f'{p}.aist.speed_pct'] for p in rl)

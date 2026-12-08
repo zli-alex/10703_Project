@@ -1,4 +1,8 @@
 {
+ "ac_causal_gae.aist3.delta": -0.0028189994297408427,
+ "ac_causal_gae.aist3.f1": 0.4067923029770635,
+ "ac_causal_gae.fd3.delta": -0.01382628916585088,
+ "ac_causal_gae.fd3.f1": 0.38093119696625655,
  "accent.awr_expanded": -0.0013939209270006263,
  "accent.awr_expanded.null": 0.0012506983036180675,
  "accent.bc_only": 7.049850184671306e-05,

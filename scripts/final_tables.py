@@ -69,8 +69,9 @@ def master_n1():
     rows.append('\\midrule')
     for pol, name in (('exit_sft_head', 'ExIt-SFT, \\texttt{gpt\\_head} (seed 42)'),
                       ('exit_sft_repr', 'ExIt-SFT, \\texttt{music\\_trans}+LoRA (seed 42)')):
+        mark = '$^{\\dagger}$' if pol == 'exit_sft_head' else ''   # did not replicate at seed 43 (see caption)
         rows.append(f'{name} & {f(H[f"{pol}.aist.crn_f1"])} & {s(H[f"{pol}.aist.crn_gain"])} & {s(H[f"{pol}.unseen.shift250"])} & -- & '
-                    f'{f(H[f"{pol}.fd.crn_f1"])} & {s(H[f"{pol}.fd.crn_delta"])} ({p(H[f"{pol}.fd.crn_delta_p"])}) & {s(H[f"{pol}.dnll"], 2)} \\\\')
+                    f'{f(H[f"{pol}.fd.crn_f1"])} & {s(H[f"{pol}.fd.crn_delta"])} ({p(H[f"{pol}.fd.crn_delta_p"])}){mark} & {s(H[f"{pol}.dnll"], 2)} \\\\')
     rows += ['\\bottomrule', '\\end{tabular}']
     write('tab_master_n1.tex', rows)
 
