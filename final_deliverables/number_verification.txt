@@ -48,7 +48,7 @@
   poster_tex    53 numbers:  cited statistic   52 | constant   0 | labelled 3-draw  0 | review: other statistic   1, source cell   0, report prose   0 | untraced  0
   poster_v2_tex    5 numbers:  cited statistic    5 | constant   0 | labelled 3-draw  0 | review: other statistic   0, source cell   0, report prose   0 | untraced  0
   paper_tex    395 numbers:  cited statistic  383 | constant   5 | labelled 3-draw  3 | review: other statistic   2, source cell   2, report prose   0 | untraced  0
-  report_tex   417 numbers:  cited statistic  383 | constant   6 | labelled 3-draw  6 | review: other statistic  14, source cell   4, report prose   1 | untraced  3
+  report_tex   412 numbers:  cited statistic  378 | constant   6 | labelled 3-draw  6 | review: other statistic  14, source cell   4, report prose   1 | untraced  3
 
 == 3. Deliverable inventory ==
   16 expected files checked
@@ -67,12 +67,12 @@ Strength of value matching: the CITED registry holds 457 statistics; a random wr
   [B] paper_tex: 0.917   "...rd correlates 0.978 with terminal F1@100 and 0.917 with BAS over 168 valida..."
   [A2] paper_tex: +0.024   "...decided by noise: validation gains of up to +0.024 became -0.007 on test,..."
   [A2] paper_tex: USD0.19   "...t USD1.3 of spend; Expert Iteration finished USD0.19 over its cap and its s..."
-  [B] report_tex: 0.978   "...zero, and the summed local reward correlates 0.978 with terminal F1@100 and..."
-  [B] report_tex: 0.917   "...rd correlates 0.978 with terminal F1@100 and 0.917 with BAS over 168 valida..."
-  [A2] report_tex: 0.486   "...aw agreement 1.000 against 0.218 for Frozen; 0.486 with the anchor); when t..."
-  [A2] report_tex: 0.951   "...ame music is delayed by 250 ms it falls from 0.951 to 0.370 (and to 0.358 a..."
-  [A2] report_tex: 98%   "...it (99% next-token accuracy) and keep 95 to 98% of Frozen's speed diversit..."
-  [A2] report_tex: -0.324   "...iversity; only Best-of-16 on FineDance does (-0.324, Appendix~ ). SMC-8 cos..."
+  [B] report_tex: 0.978   "...ation rollouts, the summed reward correlates 0.978 with terminal F1@100 and..."
+  [B] report_tex: 0.917   "...rd correlates 0.978 with terminal F1@100 and 0.917 with BAS...."
+  [A2] report_tex: 0.486   "...aws (agreement 1.000 versus 0.218 Frozen and 0.486 with the anchor). Under..."
+  [A2] report_tex: 0.951   "...Under a 250 ms music delay, its F1 fell from 0.951 to 0.370 against the ori..."
+  [A2] report_tex: 98%   "...r (99% next-token accuracy) and retain 95 to 98% of Frozen's speed diversit..."
+  [A2] report_tex: +0.173   "...tes also rise on both panels. SMC-8 averages +0.173 over its shifted-beat n..."
   [A2] report_tex: USD0.19   "...t USD1.3 of spend; Expert Iteration finished USD0.19 over its cap and its s..."
   [A2] report_tex: 98%   "...draws per prompt, % of Frozen & speed 95 to 98%, pose 100 to 103%; 0 dupli..."
   [A2] report_tex: 0.486   "...with KL anchor & draw agreement, 64 draws & 0.486, with a beat-lock gain o..."

@@ -152,14 +152,14 @@ def fig1_method_overview():
     arrow(ax, (131.5, y - 0.3), (131.5, 59.2), color=OI['orange'], lw=1.4)
 
     box(ax, 78.5, 44.6, 31, 14.2, '', fc='white', ec=INK, lw=1.4)
-    ax.text(94, 56.0, 'Beat verifier  $R(x)$', fontsize=10.8, fontweight='bold', ha='center', va='center')
-    ax.text(94, 50.2, '0.7 F1@100 + 0.3 BAS\ninside a motion-quality gate\n(motion + music beats)',
+    ax.text(94, 56.0, 'Beat-based scores', fontsize=10.8, fontweight='bold', ha='center', va='center')
+    ax.text(94, 50.2, 'Causal local reward\nF1@100 and BAS\n(motion + music beats)',
             fontsize=9.4, ha='center', va='center', linespacing=1.3)
     arrow(ax, (112.1, 51.7), (109.9, 51.7), lw=1.4)
     arrow(ax, (80.5, 44.3), (67.5, 42.3), lw=1.3, color=OI['blue'], rad=0.0)
-    ax.text(71.0, 45.2, 'reward', fontsize=9.6, color=OI['blue'], ha='center', va='center', style='italic')
+    ax.text(74.0, 45.2, 'signals', fontsize=9.6, color=OI['blue'], ha='center', va='center', style='italic')
     arrow(ax, (100, 44.3), (100, 42.3), lw=1.3, color=C['smc'])
-    ax.text(101.2, 43.3, 'potential', fontsize=9.6, color=C['smc'], ha='left', va='center', style='italic')
+    ax.text(101.2, 43.3, 'local reward', fontsize=9.6, color=C['smc'], ha='left', va='center', style='italic')
 
     # ---- branch A: amortized training-time DRL ---------------------------------------------------------------
     box(ax, 1.5, 1.5, 68, 40.5, '', fc=blue_wash, ec=OI['blue'], lw=1.8, pad=1.2, zorder=1)
@@ -173,7 +173,7 @@ def fig1_method_overview():
         ax.add_patch(Rectangle((4.2, yy - 1.45), 43.5, 3.0, fc='white', ec=OI['blue'], lw=0.9, zorder=3))
         ax.text(5.3, yy, f'{i + 1}', fontsize=9.6, fontweight='bold', color=OI['blue'], va='center', zorder=4)
         ax.text(8.0, yy, name, fontsize=9.6, va='center', zorder=4)
-    box(ax, 50.5, 22.3, 17, 10.8, 'policy\ngradient\n$\\nabla_\\theta J$', fc='white', ec=OI['blue'], size=10.4, weight='bold',
+    box(ax, 50.5, 22.3, 17, 10.8, 'policy\nupdate', fc='white', ec=OI['blue'], size=10.4, weight='bold',
         color=OI['blue'], lw=1.3)
     arrow(ax, (47.9, 27.7), (50.2, 27.7), color=OI['blue'], lw=1.4)
     arrow(ax, (62.5, 33.3), (74.5, y - 3.9), color=OI['blue'], lw=1.8, rad=-0.1, zorder=5)
@@ -183,16 +183,16 @@ def fig1_method_overview():
             style='italic', zorder=6, bbox=dict(fc='white', ec='none', pad=1.2))
     ax.text(59.2, 19.6, 'credit with the\n' + f'exact {delay}-frame\ndelay', fontsize=9.2, color=MUTED,
             ha='center', va='top', linespacing=1.2)
-    box(ax, 4.2, 3.0, 63.5, 6.2, f'Held-out music: every N = 1 policy stays at chance phase\n'
-        f'F1 \u2212 phase null \u2264 {sig(H["n1.aist.max_gain"])}   (humans {sig(H["human_vq.adapt.gain"])})',
+    box(ax, 4.2, 3.0, 63.5, 6.2, 'Single-pass policies on reserved AIST++ (high draws)\n'
+        f'F1 \u2212 phase null \u2264 {sig(H["n1.aist.max_gain"])}',
         fc='white', ec=OI['blue'], size=9.8, weight='bold', lw=1.3)
 
     # ---- branch B: test-time causal SMC ----------------------------------------------------------------------
     box(ax, 73, 1.5, 70.5, 40.5, '', fc=red_wash, ec=C['smc'], lw=1.8, pad=1.2, zorder=1)
     ax.text(75.5, 38.4, 'B', fontsize=19, fontweight='bold', color=C['smc'], va='center')
     ax.text(80, 38.9, 'Test-time causal SMC (control as inference)', fontsize=12.6, fontweight='bold', va='center')
-    ax.text(80, 35.6, f'frozen weights; K = {K} particles target  '
-            '$\\pi^*(x) \\propto \\pi_0(x)\\,e^{\\eta R(x)}$', fontsize=10.2, color=MUTED, va='center')
+    ax.text(80, 35.6, f'Frozen weights, K = {K} particles steered by local reward',
+            fontsize=10.2, color=MUTED, va='center')
 
     x0, x1 = 80.5, 132.5
     checks = np.linspace(x0, x1, 5)
@@ -218,8 +218,8 @@ def fig1_method_overview():
         ax.plot(checks[0] + 2.2, lanes[i], 'o', ms=3.8, color=C['smc'], zorder=5)
     best = 2
     ax.plot(checks[-1] + 0.6, lanes[best], marker='*', ms=17, color=OI['yellow'], mec=INK, mew=1.0, zorder=7)
-    ax.text(checks[-1] + 2.6, lanes[best], 'best by\nverifier', fontsize=9.2, va='center', linespacing=1.15)
-    for c, label in zip(range(1, 5), ('ESS ok', 'resample', 'ESS ok', 'resample')):
+    ax.text(checks[-1] + 2.6, lanes[best], 'gated\nargmax', fontsize=9.2, va='center', linespacing=1.15)
+    for c, label in zip(range(1, 5), ('ESS ok', 'resample', 'ESS ok', 'final verifier')):
         ax.text(checks[c], lanes[0] + 1.2, label, fontsize=9.2, ha='center', va='bottom', color=INK if 'res' in label else MUTED,
                 linespacing=1.1, fontweight='bold' if 'res' in label else 'normal')
     ax.text(x0 + 2.2, lanes[-1] - 1.0, f'tokens (chunk H = {Hc})', fontsize=9.2, color=MUTED, va='top')
@@ -265,7 +265,7 @@ def fig2_evaluation_illusion_and_ceiling():
         rows.append((label, f1, H[f'{p}.aist.crn_null'], (f1 + c['ci_lo'] - c['delta'], f1 + c['ci_hi'] - c['delta']),
                      POLICY_COLOR[p], 'Trained N = 1 policies'))
     smc = H['tts.smc8.aist.f1']
-    rows.append((f'Causal SMC-8 on Frozen', smc, H['exit.teacher.null'],
+    rows.append(('Causal SMC-8 on Frozen', smc, None,
                  (H['tts.n1.aist.f1'] + H['tts.smc8.aist.d_f1_lo'], H['tts.n1.aist.f1'] + H['tts.smc8.aist.d_f1_hi']),
                  C['smc'], 'Test-time search'))
 
@@ -278,16 +278,21 @@ def fig2_evaluation_illusion_and_ceiling():
             ax.axhline(y - 0.78, color=RULE, lw=0.8, zorder=1)
         last_group = group
         ypos.append(y)
-        ax.plot([null, f1], [y, y], color=colour, lw=2.4, alpha=0.55, zorder=2, solid_capstyle='butt')
+        if null is not None:
+            ax.plot([null, f1], [y, y], color=colour, lw=2.4, alpha=0.55, zorder=2, solid_capstyle='butt')
+            ax.plot(null, y, marker='D', ms=7.5, mfc='white', mec=colour, mew=1.7, zorder=4)
         if ci:
             ax.plot(ci, [y, y], color=colour, lw=1.3, zorder=3)
             for edge in ci:
                 ax.plot([edge, edge], [y - 0.16, y + 0.16], color=colour, lw=1.3, zorder=3)
-        ax.plot(null, y, marker='D', ms=7.5, mfc='white', mec=colour, mew=1.7, zorder=4)
         ax.plot(f1, y, marker='o', ms=9.5, color=colour, zorder=5)
-        gain = f1 - null
-        ax.text(max(f1, ci[1] if ci else f1) + 0.009, y, sig(gain) + ('\u2020' if group == 'Test-time search' else ''), va='center', fontsize=11,
-                fontweight='bold' if abs(gain) > 0.03 else 'normal', color=colour if abs(gain) > 0.03 else MUTED)
+        if null is None:
+            annotation, emphasis = num(f1), True
+        else:
+            gain = f1 - null
+            annotation, emphasis = sig(gain), abs(gain) > 0.03
+        ax.text(max(f1, ci[1] if ci else f1) + 0.009, y, annotation, va='center', fontsize=11,
+                fontweight='bold' if emphasis else 'normal', color=colour if emphasis else MUTED)
         yticks.append(label)
         y += 1.0
     ax.set_yticks(ypos)
@@ -298,17 +303,14 @@ def fig2_evaluation_illusion_and_ceiling():
     ax.set_xlabel('Beat F1@100 ms on the AIST++ reserved test (8 held-out songs)')
     ax.grid(axis='x', zorder=0)
     ax.tick_params(axis='y', length=0)
-    ax.text(max(nulls) + 0.006, ypos[0] - 0.8, f'random-phase floor (about {H["frozen.aist.null"]:.3f})', ha='left',
+    ax.text(max(nulls) + 0.006, ypos[0] - 0.8, f'Frozen phase null: {H["frozen.aist.null"]:.3f}', ha='left',
             va='center', fontsize=10.3, color=MUTED)
     handles = [Line2D([], [], marker='o', ls='', ms=9, color=MUTED, label='F1@100 with matched music'),
                Line2D([], [], marker='D', ls='', ms=7, mfc='white', mec=MUTED, mew=1.6, label='shifted-beat phase null'),
                Line2D([], [], marker='|', ls='-', ms=9, color=MUTED, lw=1.3, label='95% CI of paired difference vs Frozen')]
     ax.legend(handles=handles, loc='center right', bbox_to_anchor=(1.0, 0.47), fontsize=10.3, handletextpad=0.5,
               borderaxespad=0.2, labelspacing=0.35)
-    ax.text(0.995, 0.015, f'\u2020 SMC-8 phase null measured on the {int(H["exit.teacher.n"])}-dance SMC-8 buffer, {int(H["exit.teacher.songs"])} '
-            f'training songs (F1 {H["exit.teacher.f1"]:.3f})', transform=ax.transAxes, fontsize=9.6, color=MUTED,
-            ha='right', va='bottom', style='italic')
-    ax.set_title('Only humans and test-time search clear the phase null', loc='left', pad=10)
+    ax.set_title('Single-pass phase margins and SMC-8 test F1', loc='left', pad=10)
     panel_tag(ax, 'A', dx=-0.33, dy=1.02)
 
     # ---- panel B: 3-draw panels vs high-draw CRN ---------------------------------------------------------------
@@ -339,10 +341,10 @@ def fig2_evaluation_illusion_and_ceiling():
     bottom.set_ylabel('Speed diversity\n(% of Frozen)')
     bottom.set_ylim(68, 108)
     bottom.set_yticks([70, 80, 90, 100])
-    top.text(0.5, 1.0, 'no gain survives', transform=top.transAxes, ha='center', va='bottom', fontsize=10.6, color=MUTED)
-    bottom.text(0.5, 1.0, 'the "diversity collapse" disappears', transform=bottom.transAxes, ha='center', va='bottom',
+    top.text(0.5, 1.0, 'high-draw intervals include zero', transform=top.transAxes, ha='center', va='bottom', fontsize=10.6, color=MUTED)
+    bottom.text(0.5, 1.0, 'high-draw estimates are closer to Frozen', transform=bottom.transAxes, ha='center', va='bottom',
                 fontsize=10.6, color=MUTED)
-    top.set_title('3-draw effects vanish at high draws', loc='left', pad=20)
+    top.set_title('Locked and high-draw comparisons', loc='left', pad=20)
     panel_tag(top, 'B', dx=-0.2, dy=1.17)
     legend = [Line2D([], [], marker='o', ls='-', lw=2, ms=7, color=POLICY_COLOR[p], label=SHORT[p]) for p in fd.POLICIES_N1]
     legend.append(Line2D([], [], ls=(0, (4, 3)), lw=1.4, color=C['frozen'], label='Frozen'))
@@ -400,7 +402,7 @@ def fig3_exit_generalization_bottleneck():
            fontweight='bold', va='center', ha='left')
     a.text(2.0, -0.036, 'seed 42 only;\nseed 43 does not replicate', ha='center', va='center', fontsize=9.8, color=MUTED,
            style='italic', linespacing=1.15)
-    a.set_title('Students lock onto training songs, and nowhere else', loc='left', pad=12)
+    a.set_title('Students align more strongly on training songs', loc='left', pad=12)
     panel_tag(a, 'A', dx=-0.075, dy=1.03)
 
     bars(b, ['seen', 'unseen'], shift)
@@ -410,7 +412,7 @@ def fig3_exit_generalization_bottleneck():
     b.set_ylim(-0.07, 0.135)
     b.set_yticks([-0.04, 0.0, 0.04, 0.08, 0.12])
     b.yaxis.set_major_formatter(SIGNED2)
-    b.set_title('Causal: a 250 ms music delay removes it', loc='left', pad=12)
+    b.set_title('Training-song F1 falls under music delay', loc='left', pad=12)
     panel_tag(b, 'B', dx=-0.2, dy=1.03)
 
     handles = [Patch(fc=colour, label=label) for _, label, colour in arms]
@@ -418,8 +420,8 @@ def fig3_exit_generalization_bottleneck():
     handles.append(Line2D([], [], marker='|', ls='-', color=INK, ms=9, lw=1.2, label='95% CI over songs'))
     fig.legend(handles=handles, loc='lower center', ncol=5, fontsize=10.6, bbox_to_anchor=(0.53, 0.0), columnspacing=1.3,
                handletextpad=0.5)
-    fig.text(0.53, 0.1, f'Same result with and without an unfrozen music representation: '
-             f'{sig(H["exit_sft_head.seen.gain"])} vs {sig(H["exit_sft_repr.seen.gain"])} on seen songs, about zero on unseen songs.',
+    fig.text(0.53, 0.1, f'At seed 42, both SFT variants align on seen songs '
+             f'({sig(H["exit_sft_head.seen.gain"])} and {sig(H["exit_sft_repr.seen.gain"])} above null).',
              ha='center', va='center', fontsize=11.2, fontweight='bold')
     save(fig, 'fig3_exit_generalization_bottleneck')
 
@@ -457,12 +459,12 @@ def fig4_smc_scaling_and_guardrails():
         ax.set_xticklabels([f'{t:g}' for t in ticks])
         ax.xaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
         ax.axvline(seconds, color=MUTED, lw=1.1, ls=(0, (2, 2)), zorder=1)
-        ax.text(seconds * 0.94, 0.5, f'real time ({seconds:g} s clip)', fontsize=10, color=MUTED, ha='right', va='center',
+        ax.text(seconds * 0.94, 0.5, f'clip duration ({seconds:g} s)', fontsize=10, color=MUTED, ha='right', va='center',
                 rotation=90)
         best = max(fd.POLICIES_N1, key=lambda p: H[f'{p}.{tag}.f1.mean'] if tag == 'fd' else H[f'{p}.aist.f1'])
         best_f1 = H[f'{best}.fd.f1.mean'] if tag == 'fd' else H[f'{best}.aist.f1']
         ax.axhline(best_f1, color=OI['blue'], lw=1.3, ls=(0, (5, 3)), zorder=2)
-        ax.text(seconds * 0.8, best_f1 - 0.006, f'best trained N = 1 policy: {best_f1:.3f} ({SHORT[best]})',
+        ax.text(seconds * 0.8, best_f1 - 0.006, f'best two-seed N = 1: {best_f1:.3f} ({SHORT[best]})',
                 fontsize=9.8, color=OI['blue'], va='top', ha='right')
         if tag == 'aist':
             ax.axhline(H['human_raw.aist.f1'], color=INK, lw=1.3, ls=(0, (1, 2)), zorder=2)
@@ -518,7 +520,7 @@ def fig4_smc_scaling_and_guardrails():
         ax.text(297, (lo + hi) / 2, text, fontsize=9.5, color=MUTED, ha='right', va='center', style='italic', linespacing=1.15)
     dups = sum(int(H[f'tts.smc8.{t}.dups']) for t in ('aist', 'fd'))
     pairs = ' and '.join(f'{int(H[f"tts.smc8.{t}.dups"])}/{int(H[f"tts.smc8.{t}.pairs"])}' for t in ('aist', 'fd'))
-    ax.set_title('No verifier hacking, no collapse', loc='left', pad=8, fontsize=12.6)
+    ax.set_title('Held-out metrics and motion guardrails', loc='left', pad=8, fontsize=12.6)
     panel_tag(ax, 'B', dx=-0.5, dy=1.07)
     handles = [Line2D([], [], marker='o', ls='', ms=8.5, color=C['smc'], label='AIST++'),
                Line2D([], [], marker='s', ls='', ms=8.5, color=C['smc'], label='FineDance-12'),
@@ -527,8 +529,8 @@ def fig4_smc_scaling_and_guardrails():
               handletextpad=0.4)
     ax.text(1.0, -0.3, f'Duplicate outputs: {pairs} pairs' if dups == 0 else f'Duplicate pairs: {pairs}',
             transform=ax.transAxes, fontsize=10.2, ha='right', va='center', color=MUTED)
-    fig.suptitle('Steering the frozen prior at test time: steeper compute scaling than Best-of-N, with held-out metrics '
-                 'and diversity intact', x=0.055, y=0.97, ha='left', fontsize=13.2, fontweight='bold')
+    fig.suptitle('Steering the frozen prior at test time improves beat scores across both test panels',
+                 x=0.055, y=0.97, ha='left', fontsize=13.2, fontweight='bold')
     save(fig, 'fig4_smc_scaling_and_guardrails')
 
 
@@ -593,7 +595,7 @@ def fig5_musicality_and_ood_mechanism():
     a2.set_xlabel('$\\Delta$ accent vs Frozen, FineDance-12', loc='left')
     a2.grid(axis='x', zorder=0)
     a2.tick_params(axis='y', length=0)
-    a2.set_title('Demos, not DPO, carry the OOD accent gain', loc='left', pad=8, fontsize=12.6, x=-0.55)
+    a2.set_title('FineDance accent gains by training arm', loc='left', pad=8, fontsize=12.6, x=-0.55)
     a2.text(-0.55, -0.24, f'demos alone recover {100 * H["mus.demo_share"]:.0f}% of the gain; filled = 95% CI excludes 0',
             transform=a2.transAxes, fontsize=10.2, color=MUTED, style='italic')
 
@@ -618,16 +620,16 @@ def fig5_musicality_and_ood_mechanism():
     b.set_xlim(-1.02, 0.14)
     b.set_ylim(-0.0085, 0.0205)
     b.yaxis.set_major_formatter(SIGNED3)
-    b.set_xlabel('$\\Delta$ NLL of held-out human dances (nats / step)\nlower = more human-like')
+    b.set_xlabel('$\\Delta$ NLL of held-out human dances (nats / step)\nlower = higher likelihood')
     b.set_ylabel('FineDance-12  $\\Delta$ F1@100 vs Frozen')
     b.grid(zorder=0)
-    b.text(0.035, 0.04, f'Spearman $\\rho$ = {num(H["corr.fd.nll.rho"], 2)}, {pval(H["corr.fd.nll.p"])}\n'
-           f'n = {int(H["corr.fd.nll.n"])} endpoints\n(circle: seed 42, square: seed 43)\n'
+    b.text(0.035, 0.04, f'Spearman $\\rho$ = {num(H["corr.fd.nll.rho"], 2)} (exploratory)\n'
+           f'{int(H["corr.fd.nll.n"])} endpoints across five families\n(circle: seed 42, square: seed 43)\n'
            f'KL drift from $\\pi_0$:  $\\rho$ = {num(H["corr.fd.kl.rho"], 2)}', transform=b.transAxes, ha='left', va='bottom',
            fontsize=10, linespacing=1.3, bbox=dict(fc='white', ec=RULE, boxstyle='round,pad=0.4'))
-    b.set_title('Zero-shot transfer tracks human likelihood', loc='left', pad=8, fontsize=12.6)
+    b.set_title('FineDance F1 and human-dance likelihood', loc='left', pad=8, fontsize=12.6)
     panel_tag(b, 'B', dx=-0.2, dy=1.07)
-    fig.suptitle('Beat F1 hides a musicality gap; the only out-of-domain gains come from human demonstrations',
+    fig.suptitle('Accent coupling and single-pass transfer to FineDance',
                  x=0.05, y=0.975, ha='left', fontsize=13.2, fontweight='bold')
     save(fig, 'fig5_musicality_and_ood_mechanism')
 
@@ -711,10 +713,10 @@ def fig6_hypothesis_elimination_summary():
          f'Spread over 76 contexts PPO keeps {100 * H["rlvs.ppo.share"]:.0f}% of its best-of-8.\n'
          f'On one song it locks ({sig(H["oc.study2.gain"])}); held-out songs gain {sig(H["oc.study2.heldout_gain"])}',
          'PARTLY TRUE'),
-        ('4', 'the frozen music encoder and trunk\ncannot read beat phase',
+        ('4', 'the frozen music encoder and trunk\ncannot support beat alignment',
          'Head-only vs unfrozen music_trans\n+ LoRA on gpt_base, same teacher',
-         f'Identical causal locking on seen songs: {sig(H["exit_sft_head.seen.gain"])} vs '
-         f'{sig(H["exit_sft_repr.seen.gain"])};\nidentical null transfer to unseen songs', 'RULED OUT'),
+         f'Seen-song alignment: {sig(H["exit_sft_head.seen.gain"])} vs '
+         f'{sig(H["exit_sft_repr.seen.gain"])} above null.\nNeither variant shows reproducible held-out alignment.', 'RULED OUT'),
         ('5', 'training-time RL collapses\nmovement diversity',
          'Re-measure diversity with 8 CRN\ndraws per prompt instead of 3',
          f'RL policies keep {H["rl.aist.speed_pct_min"]:.0f}\u2013{H["rl.aist.speed_pct_max"]:.0f}% of Frozen speed diversity and\n'
@@ -740,13 +742,12 @@ def fig6_hypothesis_elimination_summary():
     y = 50.3 - 6 * row_h - 0.6
     top.add_patch(FancyBboxPatch((0, y - 1.3), 150, row_h + 0.7, boxstyle='round,pad=0,rounding_size=1.0', fc='#EAF4EE',
                                  ec=OI['green'], lw=1.8))
-    top.text(2.2, y + 4.3, 'What is left:', fontsize=13.5, fontweight='bold', color='#00694E', va='center')
-    top.text(17.3, y + 4.3, f'a sample-hungry policy gradient (3), then generalization from '
-             f'{int(H["exit.teacher.songs"])} songs: PPO and distilled students lock only on music they trained on.',
+    top.text(2.2, y + 4.3, 'Transfer gap', fontsize=13.5, fontweight='bold', color='#00694E', va='center')
+    top.text(17.3, y + 4.3, 'Concentrated PPO and SFT show training-context alignment with no reproducible held-out gain.',
              fontsize=12, fontweight='bold', va='center')
-    top.text(2.2, y + 0.9, f'What works today: song-local control as inference. Causal SMC-8 optimizes the verifier on the '
+    top.text(2.2, y + 0.9, f'Causal SMC-8 steers the frozen model using each '
              f'test song itself ({sig(H["tts.smc8.aist.d_f1"])} AIST++, {sig(H["tts.smc8.fd.d_f1"])} FineDance-12), '
-             f'so nothing has to generalize.', fontsize=11.2, va='center', color=INK)
+             'with zero weight updates.', fontsize=11.2, va='center', color=INK)
 
     # ---- keyframe strip -----------------------------------------------------------------------------------------
     ax = fig.add_axes([0.02, 0.035, 0.96, 0.385])
