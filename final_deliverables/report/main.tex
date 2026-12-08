@@ -450,4 +450,9 @@ Search diversity is a 3-run statistic, so only intervals that exclude zero shoul
 \caption{\textbf{Summary and one illustrative clip.} Top: the hypothesis elimination of Table~\ref{tab:hyp}. Bottom: poses at nine consecutive music beats of one zero-shot FineDance clip for plain sampling, the DPO policy and causal SMC-8, with each method's motion beats marked as hits or misses. One draw per method; the evidence is the song-level results in the main text.}
 \end{figure}
 
+\subsection{Code families and movement groups (exploratory, frozen model only)}
+\label{app:families}
+% Numbers from the teammate's local measurement (paper/main_with_diversity.tex); not yet traced to reports/.
+These counts describe the released codebook and one local sample of the frozen model. They differ from the speed-signature and pose distances of Appendix~\ref{app:div}, which are measured on decoded motion, and they were not measured on the trained policies or on SMC: the published outputs of those runs store code hashes, not code lists. In the released codebook, 100 upper-body codes and 106 lower-body codes have a nearest neighbour closer than L2 distance $0.1$. Across $20{,}440$ single-code swaps, codebook distance tracks the decoded pose change (Pearson $r = 0.781$ upper and $0.831$ lower, $n = 10{,}220$ each), with 74 upper and 46 lower ``cliff'' swaps, where a small code distance gives a large jerk. A local sample of the frozen model (40 draws, not the 16-draw panel) uses $3.57$ of 4 upper-body groups and $3.38$ of 4 lower-body groups, against $2.89$ and $2.97$ for the real clips in that sample; effective groups are the exponential of the entropy of the group shares. The four upper-body groups sit $138.6$ to $158.6$\,ms from the nearest beat.
+
 \end{document}
