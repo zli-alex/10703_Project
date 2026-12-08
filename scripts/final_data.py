@@ -240,6 +240,15 @@ def headline():
     h['awr_expanded.fd3.f1'] = three_draw('awr_expanded', 'finedance_test')['f1']
     h['frozen.fd.panel_shift'] = h['frozen.fd3.f1'] - h['frozen.fd.f1']     # same policy, 3-draw panel vs 16-draw CRN
     h['dpo_gated.fd3.f1'] = three_draw('dpo_gated', 'finedance_test')['f1']
+    # Expert Iteration diversity (8 draws per prompt, % of Frozen) from reports/expert_iteration/diversity.csv.
+    exit_arms = ('exit_sft_head', 'exit_sft_repr', 'exit_dpo_head', 'exit_dpo_repr')
+    for arm in exit_arms:
+        row = find('exit_diversity', policy=arm)
+        h[f'{arm}.div.speed_pct'] = row['speed_distance_pct_frozen']
+        h[f'{arm}.div.pose_pct'] = row['pose_l2_pct_frozen']
+    for metric in ('speed_pct', 'pose_pct'):
+        h[f'exit.div.{metric}_min'] = min(h[f'{a}.div.{metric}'] for a in exit_arms)
+        h[f'exit.div.{metric}_max'] = max(h[f'{a}.div.{metric}'] for a in exit_arms)
     # Actor-critic + causal GAE was evaluated only on the locked 3-draw panels (never re-run under 16-draw CRN).
     for key, panel in (('aist3', 'reserved_test'), ('fd3', 'finedance_test')):
         arms = blob('track_b')['arms'][panel]

@@ -207,8 +207,7 @@ The choice of potential matters because of the 220-frame delay (Fig.~\ref{fig:de
 \label{sec:illusion}
 Our locked mid-project evaluation used 3 draws per start. On it, quality-gated DPO scored $0.4254$ F1@100 against $0.4096$ for Frozen, and several arms appeared to lose a quarter of Frozen's speed diversity. Neither survives (Fig.~\ref{fig:eval}B, Table~\ref{tab:master}). Under 16-draw CRN the same checkpoints are within noise of Frozen on AIST++: $+0.004$ for DPO ($p{=}0.34$), $+0.007$ for PPO, $+0.003$ for BC and $-0.003$ for AWR, all $p\ge0.31$. With 8 draws per prompt the RL policies keep 97--101\% of Frozen's speed diversity and 97--100\% of its pose diversity. Actor-critic with causal GAE was scored only on the 3-draw panels, where it was already below Frozen ($0.4068$ vs.\ $0.4096$ on AIST++, $0.3809$ vs.\ $0.3948$ on FineDance), so we did not carry it into the high-draw evaluation and kept its causal reward without the critic in PPO.
 
-The phase null explains why small F1 differences were uninterpretable (Fig.~\ref{fig:eval}A). Frozen scores $0.407$ against a null of $0.405$. Every trained policy is within $+0.008$ of its own null and none responds to delayed or swapped music (all $|\Delta|\le0.022$, all $p\ge0.15$). Human dances, even after VQ reconstruction, beat their null by $+0.055$ over the 105 training-song clips ($p<0.001$). On the 8 test songs alone, with one dancer per song, the human margin is smaller and not significant ($+0.038$ raw, $+0.014$ after VQ; Table~\ref{tab:master}). The policies are not slightly worse than humans at beat timing; they are not phase-locked at all.
-
+The phase null explains why small F1 differences were uninterpretable (Fig.~\ref{fig:eval}A). Frozen scores $0.407$ against a null of $0.405$. Every trained policy is within $+0.008$ of its own null and none responds to delayed or swapped music (all $|\Delta|\le0.022$, all $p\ge0.15$). Human dances, even after VQ reconstruction, beat their null by $+0.055$ over the 105 training-song clips ($p<0.001$). On the 8 test songs alone, with one dancer per song, the human margin is smaller and not significant ($+0.038$ raw, $+0.014$ after VQ; Table~\ref{tab:master}).
 \begin{figure}[t]
 \centering
 \includegraphics[width=0.88\linewidth]{fig2_evaluation_illusion_and_ceiling.pdf}
@@ -255,7 +254,7 @@ H5: RL collapses diversity & 8 CRN draws per prompt instead of 3 & 97--101\% of 
 \label{fig:gain}
 \end{figure}
 
-\textbf{Overfit control: more rollouts per context make PPO lock, but only to that context.} We gave one (song, start) all $1{,}536$ rollouts of a run instead of spreading them over 76 (Fig.~\ref{fig:overfit}). With the PPO settings unchanged, F1 on that context rose from $0.354$ to $0.554$ while the phase null of the same rollouts stayed at $0.371$, a beat-lock gain of $+0.182$ (95\% CI $[0.162, 0.201]$); without the KL anchor and with a five times larger step it reached $0.944$. What is learned is one dance for one input: the unanchored policy emits the same motion events in all 64 evaluation draws; when the same music is delayed by 250\,ms it falls from $0.951$ to $0.370$ (and to $0.358$ against the delayed beats, so it does not follow them); its F1$-$null changes by $-0.009$ on another excerpt of the same song and by $-0.004$ on held-out songs.
+\textbf{Overfit control: more rollouts per context make PPO lock, but only to that context.} We gave one (song, start) all $1{,}536$ rollouts of a run instead of spreading them over 76 (Fig.~\ref{fig:overfit}). With the PPO settings unchanged, F1 on that context rose from $0.354$ to $0.554$ while the phase null of the same rollouts stayed at $0.371$, a beat-lock gain of $+0.182$ (95\% CI $[0.162, 0.201]$); without the KL anchor and with a five times larger step it reached $0.944$. What is learned is one dance for one input: the unanchored policy emits the same motion events in all 64 evaluation draws (draw agreement $1.000$ against $0.218$ for Frozen; $0.486$ with the anchor); when the same music is delayed by 250\,ms it falls from $0.951$ to $0.370$ (and to $0.358$ against the delayed beats, so it does not follow them); its F1$-$null changes by $-0.009$ on another excerpt of the same song and by $-0.004$ on held-out songs.
 
 \begin{figure}[t]
 \centering
@@ -264,7 +263,7 @@ H5: RL collapses diversity & 8 CRN draws per prompt instead of 3 & 97--101\% of 
 \label{fig:overfit}
 \end{figure}
 
-\textbf{H4 and Expert Iteration: removing the noise is not enough.} Expert Iteration replaces the RL signal with supervised likelihood on a clean teacher, SMC-8, whose dances beat their phase null on 38 of 38 training songs. Students fit it (99\% next-token accuracy). If the frozen representation were the limit, the \gh-only student could not lock even to training music. It does: on 8 of the 38 training songs, rendered with fresh noise, it is $+0.050$ above its phase null, and a 250\,ms music delay removes the effect ($\Delta{=}+0.057$). The student with unfrozen \mt\ and LoRA on \gb\ gives the same picture, $+0.051$ and $+0.063$. On unseen AIST++ songs both sit at $-0.008$ and $-0.003$ from the null (Table~\ref{tab:master}; full $2{\times}2$ in Appendix~\ref{app:exit}). On FineDance the \gh\ student is $+0.021$ above its null at seed 42, but $-0.003$ at seed 43.
+\textbf{H4 and Expert Iteration: removing the noise is not enough.} Expert Iteration replaces the RL signal with supervised likelihood on a clean teacher, SMC-8, whose dances beat their phase null on 38 of 38 training songs. Students fit it (99\% next-token accuracy) and keep 95--98\% of Frozen's speed diversity. If the frozen representation were the limit, the \gh-only student could not lock even to training music. It does: on 8 of the 38 training songs, rendered with fresh noise, it is $+0.050$ above its phase null, and a 250\,ms music delay removes the effect ($\Delta{=}+0.057$). The student with unfrozen \mt\ and LoRA on \gb\ gives the same picture, $+0.051$ and $+0.063$. On unseen AIST++ songs both sit at $-0.008$ and $-0.003$ from the null (Table~\ref{tab:master}; full $2{\times}2$ in Appendix~\ref{app:exit}). On FineDance the \gh\ student is $+0.021$ above its null at seed 42, but $-0.003$ at seed 43.
 
 \textbf{What remains.} With about 20 rollouts per training context, policy gradients do not lock even to their training music; with $1{,}536$ rollouts on one context, or with supervised targets from search, a policy locks to music it has seen and nowhere else. With 38 songs and six dances each, the cheapest solution to the training objective is a set of song-specific associations: the students' edits to $\pio$ on unseen songs are large (27--40 nats per sequence) and spread uniformly in time rather than near beats. We conclude that \emph{cross-song generalization from 38 training songs} is the binding constraint on amortizing search. This is a diagnosis by elimination plus one direct control; we did not vary the number of training songs.
 
@@ -286,7 +285,7 @@ H5: RL collapses diversity & 8 CRN draws per prompt instead of 3 & 97--101\% of 
 
 \textbf{Is it verifier hacking?} Mostly not. (i) Held-out metrics move with it: F1@50 rises by $+0.147$ and $+0.151$, and the unseen end-effector detector by $+0.132$ and $+0.137$, which is 61\% and 57\% of the optimized gain. (ii) Motion quality holds: RMS jerk is $370$ against $379$ for plain sampling. (iii) The gain is phase-locking, not event inflation: on the 228-dance SMC-8 buffer, F1 exceeds the phase null by $+0.230$ and 227 of 228 dances beat their own null. The roughly 40\% of the gain that does not transfer to the unseen detector is the measurable verifier-specific component.
 
-\textbf{Diversity and cost.} Independent runs produced no duplicate outputs (0 of 48 and 0 of 72 pairs), pose diversity is flat and speed diversity is not reduced. SMC-8 costs $7.34$ amortized T4 GPU-seconds per 20\,s dance against $0.67$ for plain sampling, still faster than real time. Running SMC-8 on top of the DPO-trained policy changes nothing ($-0.004$ and $+0.004$): search saturates what RL learned.
+\textbf{Diversity and cost.} Independent runs produced no duplicate outputs (0 of 48 and 0 of 72 pairs), pose diversity is flat and SMC does not reduce speed diversity; only Best-of-16 on FineDance does ($-0.324$, Appendix~\ref{app:div}). SMC-8 costs $7.34$ amortized T4 GPU-seconds per 20\,s dance against $0.67$ for plain sampling, still faster than real time. Running SMC-8 on top of the DPO-trained policy changes nothing ($-0.004$ and $+0.004$): search saturates what RL learned.
 
 \subsection{Musicality and the out-of-domain mechanism}
 \label{sec:musicality}
@@ -298,7 +297,7 @@ Beat F1 hides that models do not move with the music's accents at all: humans sc
 
 \textbf{Hypotheses, revisited.} Our initial claim, that some deep RL method would improve beat synchronization on held-out music, is \emph{disproved} for all six families at our scale; the earlier evidence for it was a measurement artifact. The claim that reward-guided generation can phase-lock Bailando++ is \emph{confirmed}, but by inference-time search, not training.
 
-\textbf{Failure cases.} (1) \emph{The 3-draw illusion:} our midpoint conclusions (``DPO beats BC'', ``RL trades diversity for timing'') came from three samples per prompt; a locked protocol protects against leakage, not against being underpowered. (2) \emph{A reward that flipped sign:} our first musicality reward (loudness--energy) reversed on held-out humans; validating it before training caught this. (3) \emph{Memorization:} ExIt students and single-context PPO learned their targets, not the skill; only seen-versus-unseen probes revealed it. (4) \emph{Hyper-synchronization:} SMC-8 at $0.632$ is far more beat-locked than human dancers ($0.436$) and often returns to a similar pose on every beat (Appendix~\ref{app:strip}); this may read as metronomic.
+\textbf{Failure cases.} (1) \emph{The 3-draw illusion:} our midpoint conclusions (``DPO beats BC'', ``RL trades diversity for timing'') came from three samples per prompt; a locked protocol protects against leakage, not against being underpowered. (2) \emph{A reward that flipped sign:} our first musicality reward (loudness--energy) reversed on held-out humans; validating it before training caught this. (3) \emph{Memorization:} ExIt students and single-context PPO learned their targets, not the skill. (4) \emph{Hyper-synchronization:} SMC-8 at $0.632$ is far more beat-locked than human dancers ($0.436$) and often returns to a similar pose on every beat (Appendix~\ref{app:strip}); this may read as metronomic.
 
 \textbf{Limitations.} Few songs: 8 reserved-test songs (likely seen in pretraining) and 12 FineDance tracks. The verifier is nearly the metric; held-out detectors and the phase null mitigate this, but all share one beat track, and the SMC phase null is measured on the training-song buffer rather than the test panel. We ran no human study, so whether steered dances look \emph{musical} is open. Expert Iteration's \mt+LoRA arms have one training seed. The generalization bottleneck is inferred: we did not run the song-scaling experiment that would confirm it. SMC needs the beat track in advance; results are for one model and beat-based rewards.
 
@@ -399,6 +398,26 @@ The single-context PPO overfit control (18 runs) was added after the ten phases,
 \label{tab:search}
 \resizebox{\linewidth}{!}{\input{../tables/tab_search.tex}}
 \end{table}
+
+\subsection{Diversity}
+\label{app:div}
+Diversity is measured on decoded motion: \emph{speed distance} between the speed signatures of draws for the same prompt, \emph{pose L2} between their root-relative poses, and, for the overfit control, \emph{draw agreement}, the share of one draw's motion events within 50\,ms of an event in another draw of the same input. No method collapses diversity except the unanchored single-context policy, which memorises one dance.
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.33\linewidth}>{\raggedright\arraybackslash}p{0.27\linewidth}X@{}}
+\toprule
+Policy or sampler & Measurement & Result \\
+\midrule
+Single-pass RL (PPO, DPO, AWR) & 8 CRN draws per prompt, \% of Frozen & speed 97--101\%, pose 97--100\% \\
+ExIt students (4 arms, unseen songs) & 8 draws per prompt, \% of Frozen & speed 95--98\%, pose 100--103\%; 0 duplicate pairs \\
+Single-context PPO, unanchored & draw agreement, 64 draws & $1.000$ (one event list in 64 draws) vs.\ $0.218$ Frozen; held-out gain $-0.004$ \\
+Single-context PPO, with KL anchor & draw agreement, 64 draws & $0.486$, with a beat-lock gain of $+0.177$ on its training input \\
+SMC-8 (lookahead) & across-run speed distance, $\Delta$ vs.\ plain & $+0.611$ $[0.094, 1.094]$ AIST++; $+0.318$ $[-0.024, 0.675]$ FineDance \\
+Best-of-16 & across-run speed distance, $\Delta$ vs.\ plain & $+0.088$ AIST++; $-0.324$ $[-0.571, -0.067]$ FineDance \\
+All search arms & duplicates; pose L2 & 0 of 48 and 0 of 72 pairs; pose flat \\
+\bottomrule
+\end{tabularx}
+\end{center}
+Search diversity is a 3-run statistic, so only intervals that exclude zero should be read as changes.
 
 \subsection{Expert Iteration}
 \label{app:exit}

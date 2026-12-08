@@ -48,15 +48,15 @@
   poster_tex    53 numbers:  cited statistic   52 | constant   0 | labelled 3-draw  0 | review: other statistic   1, source cell   0, report prose   0 | untraced  0
   poster_v2_tex    5 numbers:  cited statistic    5 | constant   0 | labelled 3-draw  0 | review: other statistic   0, source cell   0, report prose   0 | untraced  0
   paper_tex    395 numbers:  cited statistic  383 | constant   5 | labelled 3-draw  3 | review: other statistic   2, source cell   2, report prose   0 | untraced  0
-  report_tex   384 numbers:  cited statistic  370 | constant   4 | labelled 3-draw  6 | review: other statistic   2, source cell   2, report prose   0 | untraced  0
+  report_tex   408 numbers:  cited statistic  380 | constant   6 | labelled 3-draw  6 | review: other statistic  14, source cell   2, report prose   0 | untraced  0
 
 == 3. Deliverable inventory ==
   16 expected files checked
   compute ledger: 10 phases sum to $49.26 (stated total $49.26)
 
-Strength of value matching: the CITED registry holds 457 statistics; a random wrong 3-decimal number in [0, 0.7) would match one of them 31% of the time (all 2007 headline statistics: 61%).
+Strength of value matching: the CITED registry holds 457 statistics; a random wrong 3-decimal number in [0, 0.7) would match one of them 31% of the time (all 2019 headline statistics: 61%).
 
-== Numbers outside the CITED registry, traced by value to another statistic [A2], a source cell [B] or report prose [C] (14); review by hand ==
+== Numbers outside the CITED registry, traced by value to another statistic [A2], a source cell [B] or report prose [C] (26); review by hand ==
   [A2] poster_md: 0.425   "...s. - *Takeaway line:* Our 3-draw "wins" (DPO 0.425 vs Frozen 0.410) and "di..."
   [A2] pitch_md: 0.49   "...Same model, no training." | Frozen 0.42, DPO 0.49, SMC-8 0.67 | | 2 | `repo..."
   [A2] pitch_md: 0.72   "...in Figure 6. | Frozen 0.50, DPO 0.42, SMC-8 0.72 | | 3 | `reports/expert_i..."
@@ -69,8 +69,20 @@ Strength of value matching: the CITED registry holds 457 statistics; a random wr
   [A2] paper_tex: USD0.19   "...t USD1.3 of spend; Expert Iteration finished USD0.19 over its cap and its s..."
   [B] report_tex: 0.978   "...zero, and the summed local reward correlates 0.978 with terminal F1@100 and..."
   [B] report_tex: 0.917   "...rd correlates 0.978 with terminal F1@100 and 0.917 with BAS over 168 valida..."
+  [A2] report_tex: 0.486   "...aw agreement 1.000 against 0.218 for Frozen; 0.486 with the anchor); when t..."
   [A2] report_tex: 0.951   "...ame music is delayed by 250 ms it falls from 0.951 to 0.370 (and to 0.358 a..."
+  [A2] report_tex: 98%   "...it (99% next-token accuracy) and keep 95 to 98% of Frozen's speed diversit..."
+  [A2] report_tex: -0.324   "...iversity; only Best-of-16 on FineDance does (-0.324, Appendix~ ). SMC-8 cos..."
   [A2] report_tex: USD0.19   "...t USD1.3 of spend; Expert Iteration finished USD0.19 over its cap and its s..."
+  [A2] report_tex: 98%   "...draws per prompt, % of Frozen & speed 95 to 98%, pose 100 to 103%; 0 dupli..."
+  [A2] report_tex: 0.486   "...with KL anchor & draw agreement, 64 draws & 0.486, with a beat-lock gain o..."
+  [A2] report_tex: +0.177   "..., 64 draws & 0.486, with a beat-lock gain of +0.177 on its training input \..."
+  [A2] report_tex: 1.094   "...distance, \Delta vs.\ plain & +0.611 [0.094, 1.094] AIST++; +0.318 [-0.024,..."
+  [A2] report_tex: +0.318   "...a vs.\ plain & +0.611 [0.094, 1.094] AIST++; +0.318 [-0.024, 0.675] FineDan..."
+  [A2] report_tex: -0.024   "...lain & +0.611 [0.094, 1.094] AIST++; +0.318 [-0.024, 0.675] FineDance \\ Be..."
+  [A2] report_tex: 0.675   "...0.611 [0.094, 1.094] AIST++; +0.318 [-0.024, 0.675] FineDance \\ Best-of-16..."
+  [A2] report_tex: -0.324   "...distance, \Delta vs.\ plain & +0.088 AIST++; -0.324 [-0.571, -0.067] FineDa..."
+  [A2] report_tex: -0.571   "..., \Delta vs.\ plain & +0.088 AIST++; -0.324 [-0.571, -0.067] FineDance \\ A..."
 
 == Declared constants ==
   0.7: verifier weight on F1@100 (configs/tts_locked.json)
